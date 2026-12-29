@@ -7,6 +7,9 @@ let sql = postgres(process.env.DATABASE_URL || process.env.POSTGRES_URL!, {
   ssl: "allow",
 });
 
+// Render per request: the todos come from Postgres, which is not available at build time.
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   let todos = await sql`SELECT * FROM todos`;
 
